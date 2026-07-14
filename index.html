@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Vault - Purchase Card</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: linear-gradient(135deg, #112233, #0a111a);
+            --text-gold: #cca43b;
+            --text-white: #ffffff;
+            --text-muted: #708090;
+            --accent-blue: #1e90ff;
+            --input-bg: #1a1a1a;
+            --border-color: #2a2a2a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: #121212;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            color: var(--text-gold);
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Card Preview Styling */
+        .vault-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 24px;
+        }
+
+        .card-brand {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .card-tier {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .chip {
+            width: 38px;
+            height: 28px;
+            background: linear-gradient(135deg, #e6b800, #997a00);
+            border-radius: 4px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .card-number {
+            font-family: monospace;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin: 0 0 4px 0;
+        }
+
+        .value {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .payout {
+            text-align: right;
+        }
+
+        .payout .value {
+            font-size: 22px;
+            color: var(--text-white);
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-white);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--text-gold);
+        }
+
+        /* Dynamic Payment Fields Container */
+        .payment-details {
+            margin-top: 16px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--text-gold);
+            color: #000;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+    </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🪙 Coin Vault</h1>
+    </div>
+
+    <!-- Card UI Replica -->
+    <div class="vault-card">
+        <p class="card-brand">COIN VAULT</p>
+        <p class="card-tier">BRONZE</p>
+        <div class="chip"></div>
+        <div class="card-number">••••  ••••  ••••  0110</div>
+        <div class="card-footer">
+            <div>
+                <p class="label">Card Name</p>
+                <p class="value" style="color: var(--accent-blue);">BRONZE I</p>
+                <p class="label" style="margin-top: 8px;">Pay</p>
+                <p class="value" style="color: var(--accent-blue);">GH₵110</p>
+            </div>
+            <div class="payout">
+                <p class="label">You Get</p>
+                <p class="value">GH₵4,500</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Form -->
+    <form id="paymentForm" onsubmit="handlePayment(event)">
+        <div class="form-group">
+            <label for="paymentMethod">Select Payment Method</label>
+            <select id="paymentMethod" onchange="togglePaymentFields()" required>
+                <option value="">-- Choose Method --</option>
+                <option value="mtn">MTN MoMo</option>
+                <option value="telecel">Telecel Cash</option>
+                <option value="airteltigo">AT Money (AirtelTigo)</option>
+                <option value="card">Credit / Debit Card</option>
+            </select>
+        </div>
+
+        <!-- Dynamic Payment Inputs -->
+        <div id="momoFields" class="payment-details" style="display: none;">
+            <div class="form-group">
+                <label id="momoLabel" for="momoNumber">Mobile Money Number</label>
+                <input type="tel" id="momoNumber" placeholder="e.g., 054XXXXXXX" pattern="[0-9]{10}">
+            </div>
+        </div>
+
+        <div id="cardFields" class="payment-details" style="display: none;">
+            <div class="form-group">
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000">
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <div class="form-group" style="flex: 1;">
+                    <label for="cardExpiry">Expiry Date</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label for="cardCvv">CVV</label>
+                    <input type="password" id="cardCvv" placeholder="123" maxlength="3">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Pay GH₵110</button>
+    </form>
+</div>
+
+<script>
+    function togglePaymentFields() {
+        const method = document.getElementById('paymentMethod').value;
+        const momoFields = document.getElementById('momoFields');
+        const cardFields = document.getElementById('cardFields');
+        const momoNumber = document.getElementById('momoNumber');
+
+        // Reset visibility
+        momoFields.style.display = 'none';
+        cardFields.style.display = 'none';
+        momoNumber.removeAttribute('required');
+
+        if (method === 'card') {
+            cardFields.style.display = 'block';
+        } else if (method === 'mtn' || method === 'telecel' || method === 'airteltigo') {
+            momoFields.style.display = 'block';
+            momoNumber.setAttribute('required', 'true');
+            
+            // Adjust label based on provider text rules
+            const providerNames = { mtn: 'MTN MoMo', telecel: 'Telecel Cash', airteltigo: 'AT Money' };
+            document.getElementById('momoLabel').innerText = `${providerNames[method]} Number`;
+        }
+    }
+
+    function handlePayment(event) {
+        event.preventDefault();
+        const method = document.getElementById('paymentMethod').value;
+        
+        if (method === 'card') {
+            alert('Processing credit card transaction...');
+        } else {
+            const num = document.getElementById('momoNumber').value;
+            alert(`A payment prompt has been sent to your mobile number: ${num}. Please check your phone to input your PIN.`);
+        }
+    }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
